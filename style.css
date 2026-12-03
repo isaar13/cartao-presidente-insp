@@ -266,19 +266,17 @@ a.contact-card:focus-visible {
 }
 
 /* Cartão especial Telemóvel / WhatsApp numa linha compacta */
-.contact-content--mobile {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
 .phone-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
+}
+
+.phone-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .phone-link {
@@ -299,47 +297,31 @@ a.contact-card:focus-visible {
   font-weight: 400;
 }
 
-.quick-actions {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
 .action-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  font-size: 0.74rem;
-  font-weight: 600;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
   text-decoration: none;
+  flex-shrink: 0;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .action-chip svg {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
 
 .action-chip:active {
-  transform: scale(0.97);
-}
-
-.action-chip--call {
-  background-color: var(--insp-blue-soft);
-  color: var(--insp-blue-dark);
-}
-
-.action-chip--call:hover {
-  background-color: #D6EAF8;
+  transform: scale(0.95);
 }
 
 .action-chip--whatsapp {
   background-color: #E7F8EE;
-  color: #126E38;
+  color: #16A34A;
 }
 
 .action-chip--whatsapp:hover {
