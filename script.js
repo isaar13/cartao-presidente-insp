@@ -165,6 +165,42 @@
     document.body.appendChild(script);
   }
 
+  function copyToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(
+        function () {
+          showToast("Ligação do cartão copiada para partilha!");
+        },
+        function () {
+          showToast("Partilhe o endereço: " + text);
+        }
+      );
+      return;
+    }
+
+    showToast("Partilhe o endereço: " + text);
+  }
+
+  function shareDigitalCard() {
+    var shareUrl = getShareableUrl();
+    var shareData = {
+      title: "Dra. Sandra Brito — Presidente do INSP",
+      text: "Cartão de Visita Digital Institucional da Presidente do Conselho Diretivo do INSP (Cabo Verde).",
+      url: shareUrl
+    };
+
+    if (navigator.share) {
+      navigator.share(shareData).catch(function (err) {
+        if (err && err.name !== "AbortError") {
+          copyToClipboard(shareUrl);
+        }
+      });
+      return;
+    }
+
+    copyToClipboard(shareUrl);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var saveBtn = document.getElementById("save-vcard-btn");
     if (saveBtn) {
@@ -174,6 +210,11 @@
     var downloadPngBtn = document.getElementById("download-png-btn");
     if (downloadPngBtn) {
       downloadPngBtn.addEventListener("click", downloadCardPng);
+    }
+
+    var shareBtn = document.getElementById("share-card-btn");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", shareDigitalCard);
     }
 
     renderQRCode();

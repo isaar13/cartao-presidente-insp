@@ -159,6 +159,19 @@
       <!-- Secção Inferior de QR Code -->
       <section class="qr-section" aria-label="QR Code do cartão digital">
         <div class="qr-card">
+          <button
+            type="button"
+            id="download-png-btn"
+            class="qr-corner-btn qr-corner-btn--left"
+            title="Baixar cartão em PNG"
+            aria-label="Baixar cartão em PNG"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4.5 16.5V18.5C4.5 19.6 5.4 20.5 6.5 20.5H17.5C18.6 20.5 19.5 19.6 19.5 18.5V16.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+          </button>
+
           <div class="qr-badge-frame">
             <div id="qrcode" class="qr-code-box" role="img" aria-label="QR Code para abrir este cartão digital no telemóvel"></div>
             <div class="qr-footer-tag" id="qr-footer-tag">
@@ -169,14 +182,16 @@
 
           <button
             type="button"
-            id="download-png-btn"
-            class="btn-download-png"
-            title="Baixar cartão em PNG"
-            aria-label="Baixar cartão em PNG"
+            id="share-card-btn"
+            class="qr-corner-btn qr-corner-btn--right"
+            title="Partilhar cartão digital"
+            aria-label="Partilhar cartão digital"
           >
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M4.5 16.5V18.5C4.5 19.6 5.4 20.5 6.5 20.5H17.5C18.6 20.5 19.5 19.6 19.5 18.5V16.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="2"/>
+              <circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="2"/>
+              <circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M8.2 10.9L15.8 6.1M8.2 13.1L15.8 17.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </button>
         </div>
