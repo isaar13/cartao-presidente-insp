@@ -39,7 +39,10 @@
         </div>
 
         <h1 class="profile-name">Dra. Sandra Brito</h1>
-        <p class="profile-role">Presidente do Conselho Diretivo do INSP</p>
+        <p class="profile-role">
+          Presidente do Conselho Diretivo do INSP
+          <span class="role-en">President of the Board of Directors of INSP</span>
+        </p>
         <p class="profile-qualifications">
           Médica especialista em Saúde Pública | Mestre em Epidemiologia de Campo | Doutoranda em Saúde Internacional
         </p>
@@ -52,7 +55,10 @@
             <circle cx="12.5" cy="9.5" r="2.2" fill="currentColor"/>
             <path d="M8.8 15.8C9.3 13.9 10.7 13 12.5 13C14.3 13 15.7 13.9 16.2 15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
-          <span>Guardar Contacto na Agenda</span>
+          <span class="btn-text-stack">
+            <span>Guardar Contacto na Agenda</span>
+            <span class="btn-sub-en">Save Contact</span>
+          </span>
         </button>
       </section>
 
@@ -145,31 +151,35 @@
           </span>
           <span class="contact-content">
             <span class="contact-value">Largo do Desastre da Assistência, Chã de Areia, CP Nº 719, Cidade da Praia</span>
+            <span class="contact-sub-en">Praia, Cabo Verde · Open in Google Maps</span>
           </span>
         </a>
       </section>
 
       <!-- Secção Inferior de QR Code -->
-      <section class="qr-section" aria-label="Partilha por QR Code">
+      <section class="qr-section" aria-label="QR Code do cartão digital">
         <div class="qr-card">
           <div class="qr-badge-frame">
             <div id="qrcode" class="qr-code-box" role="img" aria-label="QR Code para abrir este cartão digital no telemóvel"></div>
-            <div class="qr-footer-tag" id="qr-footer-tag">Abrir Cartão</div>
+            <div class="qr-footer-tag" id="qr-footer-tag">
+              <span>Abrir Cartão</span>
+              <span class="qr-tag-en">Open Card</span>
+            </div>
           </div>
 
-          <div class="qr-share-info">
-            <p class="qr-share-title">Partilhar Cartão</p>
-            <p class="qr-share-desc">Digitalize o QR Code ou envie o link diretamente.</p>
-            <button type="button" id="share-card-btn" class="share-link-btn">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="1.8"/>
-                <circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/>
-                <circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M8.2 10.9L15.8 6.1M8.2 13.1L15.8 17.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-              <span>Partilhar Link</span>
-            </button>
-          </div>
+          <a
+            id="download-png-btn"
+            class="btn-download-png"
+            href="Cartao_QR_Dra_Sandra_Brito_INSP.png"
+            download="Cartao_Dra_Sandra_Brito_INSP.png"
+            title="Baixar cartão em PNG"
+            aria-label="Baixar cartão em PNG"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4.5 16.5V18.5C4.5 19.6 5.4 20.5 6.5 20.5H17.5C18.6 20.5 19.5 19.6 19.5 18.5V16.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+          </a>
         </div>
       </section>
     </main>

@@ -2,8 +2,7 @@
   "use strict";
 
   var VCARD_FILENAME = "Dra_Sandra_Brito_INSP.vcf";
-  // Opcional: defina aqui o URL público final do cartão caso teste localmente via file://
-  var CARD_PUBLIC_URL = "";
+  var FALLBACK_CARD_URL = "https://cartao-presidente-insp.netlify.app/";
 
   var toastTimer = null;
 
@@ -64,13 +63,10 @@
   }
 
   function getShareableUrl() {
-    if (CARD_PUBLIC_URL) {
-      return CARD_PUBLIC_URL;
-    }
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
       return window.location.href.split("#")[0];
     }
-    return "";
+    return FALLBACK_CARD_URL;
   }
 
   function renderQRCode() {
@@ -102,45 +98,46 @@
       '<p class="qr-fallback-text">Não foi possível carregar o gerador de QR Code offline.</p>';
   }
 
-  function shareDigitalCard() {
-    var shareUrl = getShareableUrl();
-    if (!shareUrl) {
-      showToast("Aloje a página online para partilhar a ligação do cartão.");
+  function downloadCardPng(event) {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
       return;
     }
 
-    var shareData = {
-      title: "Dra. Sandra Brito — Presidente do INSP",
-      text: "Cartão de Visita Digital Institucional da Presidente do Conselho Diretivo do INSP (Cabo Verde).",
-      url: shareUrl
-    };
+    event.preventDefault();
+    var pngUrl = "Cartao_QR_Dra_Sandra_Brito_INSP.png";
+    var filename = "Cartao_Dra_Sandra_Brito_INSP.png";
 
-    if (navigator.share) {
-      navigator.share(shareData).catch(function (err) {
-        if (err && err.name !== "AbortError") {
-          copyToClipboard(shareUrl);
+    fetch(pngUrl)
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
         }
+        return response.arrayBuffer();
+      })
+      .then(function (buffer) {
+        var downloadBlob = new Blob([buffer], { type: "application/octet-stream" });
+        var blobUrl = URL.createObjectURL(downloadBlob);
+        var link = document.createElement("a");
+        link.href = blobUrl;
+        link.setAttribute("download", filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        window.setTimeout(function () {
+          URL.revokeObjectURL(blobUrl);
+        }, 1500);
+
+        showToast("A descarregar cartão em PNG...");
+      })
+      .catch(function () {
+        var fallbackLink = document.createElement("a");
+        fallbackLink.href = pngUrl;
+        fallbackLink.setAttribute("download", filename);
+        document.body.appendChild(fallbackLink);
+        fallbackLink.click();
+        document.body.removeChild(fallbackLink);
       });
-      return;
-    }
-
-    copyToClipboard(shareUrl);
-  }
-
-  function copyToClipboard(text) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(text).then(
-        function () {
-          showToast("Ligação do cartão copiada para partilha!");
-        },
-        function () {
-          showToast("Partilhe o endereço: " + text);
-        }
-      );
-      return;
-    }
-
-    showToast("Partilhe o endereço: " + text);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -149,9 +146,9 @@
       saveBtn.addEventListener("click", downloadVCard);
     }
 
-    var shareBtn = document.getElementById("share-card-btn");
-    if (shareBtn) {
-      shareBtn.addEventListener("click", shareDigitalCard);
+    var downloadPngBtn = document.getElementById("download-png-btn");
+    if (downloadPngBtn) {
+      downloadPngBtn.addEventListener("click", downloadCardPng);
     }
 
     renderQRCode();
