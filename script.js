@@ -98,46 +98,71 @@
       '<p class="qr-fallback-text">Não foi possível carregar o gerador de QR Code offline.</p>';
   }
 
-  function downloadCardPng(event) {
-    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
-      return;
-    }
+  function triggerBlobDownload(blob, filename) {
+    var blobUrl = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = blobUrl;
+    link.setAttribute("download", filename);
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 
-    event.preventDefault();
+    window.setTimeout(function () {
+      URL.revokeObjectURL(blobUrl);
+    }, 1500);
+
+    showToast("A descarregar cartão em PNG...");
+  }
+
+  function downloadFromBase64(b64, filename) {
+    var binary = window.atob(b64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    var blob = new Blob([bytes], { type: "application/octet-stream" });
+    triggerBlobDownload(blob, filename);
+  }
+
+  function downloadCardPng() {
     var pngUrl = "Cartao_QR_Dra_Sandra_Brito_INSP.png";
     var filename = "Cartao_Dra_Sandra_Brito_INSP.png";
 
-    fetch(pngUrl)
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status);
-        }
-        return response.arrayBuffer();
-      })
-      .then(function (buffer) {
-        var downloadBlob = new Blob([buffer], { type: "application/octet-stream" });
-        var blobUrl = URL.createObjectURL(downloadBlob);
-        var link = document.createElement("a");
-        link.href = blobUrl;
-        link.setAttribute("download", filename);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      fetch(pngUrl)
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+          return response.arrayBuffer();
+        })
+        .then(function (buffer) {
+          var downloadBlob = new Blob([buffer], { type: "application/octet-stream" });
+          triggerBlobDownload(downloadBlob, filename);
+        })
+        .catch(function () {
+          window.location.assign(pngUrl);
+        });
+      return;
+    }
 
-        window.setTimeout(function () {
-          URL.revokeObjectURL(blobUrl);
-        }, 1500);
+    if (window.__INSP_CARD_PNG_B64) {
+      downloadFromBase64(window.__INSP_CARD_PNG_B64, filename);
+      return;
+    }
 
-        showToast("A descarregar cartão em PNG...");
-      })
-      .catch(function () {
-        var fallbackLink = document.createElement("a");
-        fallbackLink.href = pngUrl;
-        fallbackLink.setAttribute("download", filename);
-        document.body.appendChild(fallbackLink);
-        fallbackLink.click();
-        document.body.removeChild(fallbackLink);
-      });
+    var script = document.createElement("script");
+    script.src = "card-png-fallback.js";
+    script.onload = function () {
+      if (window.__INSP_CARD_PNG_B64) {
+        downloadFromBase64(window.__INSP_CARD_PNG_B64, filename);
+      }
+    };
+    script.onerror = function () {
+      showToast("Não foi possível transferir o PNG localmente.");
+    };
+    document.body.appendChild(script);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
